@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ML Lab | Interactive Algorithms</title>
+    <link rel="stylesheet" href="./src/style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <aside id="left-panel">
+        <header>
+      <div class="logo">
+        <h1>ML Lab</h1>
+        <p>STUDENT PROJECT</p>
+      </div>
+      <button id="info-btn" class="icon-btn" title="About Algorithm">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+      </button>
+    </header>
+
+        <section class="control-group">
+          <label for="algo-select">Algorithm</label>
+          <select id="algo-select">
+            <option value="linear-regression">Linear Regression</option>
+            <option value="multilinear-regression">Multilinear Regression</option>
+            <option value="kmeans">K-Means</option>
+            <option value="knn">K-Nearest Neighbors</option>
+            <option value="dbscan">DBSCAN</option>
+            <option value="decision-tree">Decision Tree</option>
+          </select>
+        </section>
+
+        <div id="dynamic-controls">
+          <!-- Controls will be injected here -->
+        </div>
+
+        <div class="global-controls">
+          <div class="control-item">
+            <label>Add Random Points</label>
+            <div class="input-group">
+              <input type="number" id="random-count" value="10" min="1" max="100">
+              <button id="add-random-btn">Add</button>
+            </div>
+          </div>
+          <button id="reset-btn">Clear All Data</button>
+          <div class="control-item">
+            <label>Noise</label>
+            <input type="range" id="noise-slider" min="0" max="100" value="10">
+          </div>
+        </div>
+      </aside>
+
+      <main id="center-panel">
+        <div id="canvas-container">
+          <canvas id="viz-canvas"></canvas>
+          <div id="interaction-tip">Click to add points • Shift+Click for class B • Click point to remove</div>
+        </div>
+      </main>
+
+      <aside id="right-panel">
+        <section id="explanation">
+          <h2>How it works</h2>
+          <div id="explanation-content">
+            Select an algorithm to begin.
+          </div>
+        </section>
+
+        <section id="metrics">
+          <h2>Key Metrics</h2>
+          <div id="metrics-content">
+            <div class="metric-item">
+              <span class="label">Status:</span>
+              <span class="value" id="status-val">Ready</span>
+            </div>
+          </div>
+        </section>
+      </aside>
+    </div>
+    <footer id="main-footer">
+      Made by Arvind Puri | Roll No. 23124018
+    </footer>
+
+    <script type="module" src="./src/main.ts"></script>
+
+    <div id="modal-overlay" class="hidden">
+      <div id="info-modal">
+        <div class="modal-header">
+          <h2 id="modal-title">Algorithm Details</h2>
+          <button id="close-modal">&times;</button>
+        </div>
+        <div id="modal-body">
+          <!-- Content goes here -->
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
